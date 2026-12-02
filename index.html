@@ -1,0 +1,2997 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <meta
+      name="description"
+      content="Explore MerQato Digital’s AI agents, business workflows, tools, websites and creative campaigns through hands-on demonstrations."
+    />
+    <title>MerQato Digital — Digital Systems Studio</title>
+    <link rel="icon" data-media-href="mark.svg" type="image/svg+xml" />
+    
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #faf9f6;
+  --ink: #222320;
+  --muted: #60625b;
+  --border: #d9d9d1;
+  --card: #fffefb;
+  --sub: #f1f0ea;
+  --accent: #d6001c;
+  --red: #d6001c;
+  --gutter: clamp(24px, 5.15vw, 84px);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #191a18;
+  --ink: #f7f6f1;
+  --muted: #b9b9b2;
+  --border: #40413c;
+  --card: #252623;
+  --sub: #20211e;
+  --red: #ff636b;
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 16px/1.5 Inter,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button {
+  background: none;
+  border: none;
+}
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #6387c2;
+  outline-offset: 4px;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+button:active,
+.button:active {
+  transform: translateY(1px);
+}
+.frame {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.skip {
+  position: fixed;
+  top: -80px;
+  left: 10px;
+  z-index: 30;
+  background: white;
+  color: #111;
+  padding: 12px;
+}
+.skip:focus {
+  top: 4px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.head,
+.head-actions,
+.wordmark,
+nav,
+.actions,
+.kicker,
+.watch,
+.button,
+.art-label,
+.player-heading,
+.player-main,
+.showroom-intro,
+.category-list,
+.panel-head,
+.panel-head b,
+.segments,
+.inline-actions,
+.caption,
+.callplayer {
+  display: flex;
+  align-items: center;
+}
+.head {
+  min-height: 78px;
+  gap: 36px;
+  justify-content: space-between;
+}
+.wordmark {
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1.45px;
+  line-height: 1;
+}
+.wordmark img {
+  margin-right: 2px;
+  width: 36px;
+}
+.wordmark span {
+  font-weight: 400;
+  margin-left: -5px;
+}
+nav {
+  gap: clamp(19px, 2.7vw, 43px);
+  margin-left: auto;
+  margin-right: auto;
+}
+nav a {
+  font-size: 14px;
+  font-weight: 530;
+  padding: 12px 0;
+}
+nav a:hover,
+.textbtn:hover,
+.watch:hover,
+footer a:hover {
+  color: var(--red);
+}
+.head-actions {
+  gap: 15px;
+}
+.iconbutton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.iconbutton:hover {
+  background: var(--sub);
+}
+.iconbutton svg {
+  width: 19px;
+  height: 19px;
+}
+.mobile {
+  display: none;
+}
+.button {
+  width: fit-content;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 7px;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover {
+  background: #b40018;
+  box-shadow: 0 4px 12px #6e00121a;
+}
+.dark,
+.mini-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dark:hover,
+.mini-dark:hover {
+  opacity: 0.85;
+}
+.talk {
+  min-height: 42px;
+  padding: 10px 20px;
+}
+.kicker,
+.smallcap,
+.art-label,
+.audio-duration,
+.caption,
+.channel-meta,
+.document-tag {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+.kicker,
+.smallcap,
+.art-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.kicker {
+  gap: 12px;
+}
+.kicker i {
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+}
+h1,
+h2,
+h3 {
+  font-weight: 540;
+  letter-spacing: -0.06em;
+  line-height: 1.025;
+}
+em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.068em;
+}
+h1 em,
+.red,
+.studio em {
+  color: var(--red);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.7vw, 50px);
+  align-items: center;
+  padding-block: clamp(40px, 4vw, 66px) clamp(43px, 4.1vw, 69px);
+}
+.hero-copy {
+  padding-block: 6px;
+}
+.hero h1 {
+  font-size: clamp(56px, 5.24vw, 84px);
+  letter-spacing: -0.071em;
+  line-height: 1.035;
+  margin: 25px 0 23px;
+}
+.hero-copy > p {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.18vw, 19px);
+  line-height: 1.52;
+}
+.actions {
+  gap: clamp(14px, 1.7vw, 27px);
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.watch {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.play-outline {
+  border: 1px solid var(--ink);
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 9px;
+  padding-left: 2px;
+}
+.hero-art {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.2;
+  max-height: 570px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #d7c8ad;
+}
+.hero-photo {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.art-label {
+  position: absolute;
+  top: 21px;
+  left: 21px;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 252, 245, 0.89);
+  color: #30312d;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.sound-icon svg {
+  width: 16px;
+  height: 16px;
+  color: #bd001a;
+}
+.player {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  width: min(297px, calc(100% - 44px));
+  border-radius: 10px;
+  border: 1px solid #ffffffe6;
+  background: #fffef9f7;
+  color: #252522;
+  padding: 14px 17px 15px;
+  box-shadow: 0 8px 28px #33251d18;
+}
+.player-heading {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.player-heading .kicker {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  color: #68675f;
+}
+.audio-duration {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.player-main {
+  gap: 12px;
+}
+.roundplay {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d6001c;
+  color: white;
+}
+.roundplay:hover {
+  background: #ae0017;
+}
+.roundplay svg {
+  width: 18px;
+  height: 18px;
+}
+.track {
+  flex: 1;
+  min-width: 0;
+}
+.track b {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.wave {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  gap: 1.65px;
+  overflow: hidden;
+}
+.wave i {
+  background: #999b90;
+  flex: 1;
+  min-width: 1px;
+  border-radius: 3px;
+}
+.wave .played {
+  background: var(--accent);
+}
+#showroom {
+  border-top: 1px solid var(--border);
+}
+.showroom-top {
+  padding-block: 47px 31px;
+}
+.showroom-intro {
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.showroom-intro h2 {
+  font-size: clamp(41px, 3.7vw, 64px);
+  margin-top: 12px;
+}
+.showroom-intro p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin-top: 25px;
+}
+.category-list button {
+  min-height: 52px;
+  padding: 11px 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.category-list button svg {
+  width: 20px;
+  height: 20px;
+}
+.category-list button:hover {
+  border-color: var(--ink);
+}
+.category-list button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.showcase {
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 12px;
+}
+.exhibit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(40px, 7vw, 125px);
+  align-items: center;
+  padding-block: clamp(65px, 7vw, 115px);
+}
+.exhibit-copy {
+  max-width: 470px;
+}
+.exhibit-copy h2,
+.studio h2 {
+  font-size: clamp(45px, 4.7vw, 75px);
+  margin: 18px 0 21px;
+  letter-spacing: -0.065em;
+}
+.exhibit-copy > p,
+.studio p {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 475px;
+}
+.copy-controls {
+  margin-top: 26px;
+  display: grid;
+  max-width: 440px;
+  gap: 12px;
+}
+.textbtn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+  font-size: 15px;
+}
+.exhibit-copy > .textbtn {
+  margin-top: 22px;
+}
+.select-label {
+  font-size: 13px;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+  max-width: 310px;
+}
+.select-label select,
+form select {
+  appearance: none;
+  background: var(--card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237a7c75' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+    right 12px center/16px no-repeat;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  padding: 10px 36px 10px 13px;
+  font-size: 15px;
+  min-height: 44px;
+}
+.segments {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.segments button,
+#goals button {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 7px 12px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.segments button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.segments button:hover {
+  border-color: var(--ink);
+}
+.demo-surface {
+  min-width: 0;
+  border-radius: 12px;
+  padding: clamp(22px, 3.9vw, 68px);
+  display: grid;
+  align-content: center;
+  min-height: 438px;
+  background: #e9e6df;
+  color: #242620;
+  isolation: isolate;
+  color-scheme: light;
+}
+.panel {
+  width: 100%;
+  max-width: 505px;
+  margin: auto;
+  background: #fffefb;
+  border: 1px solid #dcdcd3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px #1719130f;
+  font-size: 15px;
+}
+.panel-head {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e2db;
+}
+.panel-head b {
+  gap: 8px;
+  letter-spacing: -0.025em;
+}
+.panel-head b svg {
+  width: 18px;
+  height: 18px;
+}
+.panel-head .smallcap,
+.channel-meta {
+  font-size: 11px;
+  color: #5f6258;
+}
+.agents .demo-surface {
+  background:
+    radial-gradient(ellipse at 23% 0%, #f7e3d7, transparent 63%), #e7dace;
+}
+.channel-meta,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.channel-meta {
+  padding: 14px 20px;
+}
+.channel-meta b {
+  background: #eeeee7;
+  color: #33372f;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+.call-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 65% 80%,
+    #880014,
+    #ce001b 60%,
+    #fa433e
+  );
+  margin: 12px auto;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 7px 19px #ac061826;
+}
+.call-art svg {
+  width: 35px;
+  height: 35px;
+}
+.call-center {
+  text-align: center;
+  padding: 10px 20px 16px;
+}
+.call-center h3 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.045em;
+  font-size: 39px;
+  margin: 6px 0 18px;
+}
+.call-center .smallcap,
+.tool-body .smallcap,
+.flow-body .smallcap {
+  font-size: 11px;
+  color: #63655c;
+}
+.callplayer {
+  gap: 12px;
+  max-width: 300px;
+  margin: auto;
+}
+.callplayer .wave {
+  flex: 1;
+}
+.callplayer .roundplay {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+.transcript,
+.tool-body details {
+  font-size: 14px;
+  border-top: 1px solid #ddded6;
+}
+.transcript {
+  padding: 0 20px;
+}
+.transcript summary,
+details summary {
+  cursor: pointer;
+  padding: 13px 0;
+  font-weight: 550;
+}
+.transcript p {
+  font-size: 14px;
+  padding: 4px 0 9px;
+}
+.transcript b,
+.bubble small {
+  display: block;
+  font-size: 12px;
+}
+.conversation,
+.tool-body,
+.flow-body {
+  padding: 18px 21px;
+}
+.conversation {
+  display: grid;
+  gap: 12px;
+}
+.bubble {
+  padding: 11px 13px;
+  background: #eaeae2;
+  border-radius: 12px 12px 12px 1px;
+  max-width: 90%;
+  width: fit-content;
+  line-height: 1.45;
+}
+.bubble.guest {
+  margin-left: auto;
+  background: #f8e9e7;
+  border-radius: 12px 12px 1px 12px;
+}
+.bubble small {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.mail-to {
+  font-size: 13px;
+  color: #585b56;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 9px;
+}
+.email-view .bubble {
+  border-radius: 2px;
+}
+.demo-action {
+  padding: 12px 20px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  border-top: 1px solid #ddd;
+  color: #9e0016;
+}
+.automations .exhibit,
+.websites .exhibit {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
+}
+.automations .exhibit-copy,
+.websites .exhibit-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.automations .demo-surface,
+.websites .demo-surface {
+  grid-column: 1;
+  grid-row: 1;
+}
+.automations .demo-surface {
+  background: #dce3d8;
+}
+.flow-body > p {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 8px 0 17px;
+}
+.flow-body ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.flow-body li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 39px;
+  position: relative;
+  font-size: 14px;
+}
+.flow-body li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 11px;
+  width: 1px;
+  height: 18px;
+  background: #d1d5c9;
+}
+.flow-body li span {
+  border: 1px solid #cbcdc1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font: 12px monospace;
+}
+.flow-body .done span {
+  background: #36553c;
+  color: white;
+  border-color: #36553c;
+}
+.flow-body li svg {
+  width: 15px;
+  height: 15px;
+}
+.flow-output {
+  margin: 15px 0;
+  padding: 10px 12px;
+  background: #eff2eb;
+  color: #314d36;
+  font-size: 13px;
+  border-radius: 5px;
+}
+.inline-actions {
+  gap: 15px;
+}
+.mini-dark {
+  background: #292c26;
+  color: white;
+  border-radius: 6px;
+  padding: 9px 15px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.minor {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 40px;
+}
+.tools .demo-surface {
+  background: #e9e4d3;
+}
+.tool-photo {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+.tool-photo.square {
+  width: 155px;
+  margin: auto;
+}
+.tool-body h3 {
+  font-size: 28px;
+  margin: 6px 0;
+}
+.tool-state {
+  margin: 8px 0 17px;
+  font-size: 14px;
+}
+.tool-body details {
+  margin-top: 16px;
+}
+.tool-body details p {
+  line-height: 1.5;
+}
+.document-tag {
+  padding: 27px 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #e8eee0;
+}
+.websites .demo-surface {
+  background: #d6dcd9;
+}
+.device-frame {
+  width: 100%;
+  margin: auto;
+  background: white;
+  border: 1px solid #adb5ab;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px #35423924;
+  transition: max-width 0.3s;
+  max-width: 720px;
+}
+.device-frame.size-1 {
+  max-width: 335px;
+}
+.device-frame.size-2 {
+  max-width: 220px;
+  border: 5px solid #242720;
+  border-radius: 22px;
+}
+.browserbar {
+  padding: 7px 13px;
+  font: 11px monospace;
+  color: #5a5e55;
+  border-bottom: 1px solid #e0e1da;
+  text-align: center;
+  position: relative;
+}
+.browserbar span {
+  position: absolute;
+  left: 12px;
+  color: #aaada4;
+  font-size: 9px;
+}
+.concept-nav {
+  padding: 9px 15px;
+  font:
+    600 16px Georgia,
+    serif;
+}
+.site-visual,
+.campaign-art {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  overflow: hidden;
+}
+.site-visual img,
+.campaign-art img,
+.campaign-art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.site-visual:before,
+.campaign-art:not(.format-2):before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #17150ccc, transparent 92%);
+}
+.site-visual {
+  min-height: 250px;
+  display: flex;
+  align-items: end;
+  padding: 24px;
+}
+.site-visual h3,
+.campaign-type h3 {
+  font:
+    400 clamp(31px, 3vw, 50px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.site-visual p {
+  margin: 9px 0 12px;
+  font-size: 13px;
+}
+.site-visual button {
+  background: #fffdf4;
+  color: #34362b;
+  border-radius: 3px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.site-visual.typographic {
+  background: #5b6655;
+}
+.site-output {
+  display: grid;
+  padding: 12px;
+  gap: 6px;
+}
+.site-output button,
+.site-output p {
+  font-size: 13px;
+  text-align: left;
+  padding: 8px;
+}
+.site-output button {
+  background: #f0f0eb;
+}
+.creative .demo-surface {
+  background: #282a25;
+  padding: 24px;
+}
+.campaign-art {
+  aspect-ratio: 1.45;
+  width: 100%;
+  margin: auto;
+  border-radius: 4px;
+  background: #1f241c;
+}
+.campaign-type {
+  padding: 24px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.campaign-type b {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  text-shadow: 0 1px 5px black;
+}
+.campaign-type h3 {
+  font-size: clamp(39px, 4.4vw, 76px);
+  letter-spacing: -0.06em;
+}
+.campaign-art.format-1 {
+  max-width: 225px;
+  aspect-ratio: 9/16;
+}
+.campaign-art.format-1 h3 {
+  font-size: 38px;
+}
+.campaign-art.format-2 {
+  aspect-ratio: 16/9;
+}
+.campaign-art video {
+  z-index: 1;
+  object-fit: contain;
+}
+.caption {
+  padding-top: 13px;
+  color: #e1e5db;
+  font-size: 11px;
+}
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+  padding-block: 90px;
+  border-top: 1px solid var(--border);
+}
+.studio p + p {
+  margin-top: 12px;
+}
+.studio .textbtn {
+  margin-top: 12px;
+}
+.closing {
+  background: #22241f;
+  color: #faf9f6;
+  padding-block: 85px;
+}
+.closing h2 {
+  font-size: clamp(46px, 5.3vw, 84px);
+  margin: 19px 0 28px;
+}
+.closing .kicker i {
+  background: #f12a3e;
+}
+.closing em {
+  color: #eee7ce;
+}
+#goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 850px;
+}
+#goals button {
+  border-color: #676b60;
+  padding: 10px 17px;
+  color: #f6f5ed;
+}
+#goals button[aria-pressed="true"] {
+  color: #21231e;
+  background: #f5f5ee;
+}
+.recommend {
+  margin: 20px 0;
+  color: #d8dcd1;
+  min-height: 25px;
+  max-width: 620px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-block: 31px;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer .wordmark {
+  font-size: 20px;
+  margin-right: auto;
+  color: var(--ink);
+}
+footer .wordmark img {
+  width: 29px;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(24px, 4vw, 48px);
+  width: min(560px, calc(100% - 28px));
+  max-height: 90dvh;
+  position: fixed;
+}
+dialog::backdrop {
+  background: #11150ec2;
+}
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 28px;
+}
+.modal-open {
+  overflow: hidden;
+}
+form h2 {
+  font-size: 56px;
+  margin: 17px 0 6px;
+}
+form > p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+form label {
+  display: grid;
+  gap: 5px;
+  font-weight: 550;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+input,
+textarea,
+form select {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+form small {
+  display: contents;
+  font-weight: 400;
+}
+#draft-result p {
+  font-size: 14px;
+}
+.entered .demo-surface {
+  animation: arrive 0.45s ease-out;
+}
+.conversation .bubble:last-child {
+  animation: arrive 0.24s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.68;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1601px) {
+  .hero-art {
+    aspect-ratio: 1.18;
+  }
+  .hero {
+    padding-block: 68px;
+  }
+}
+@media (max-width: 1100px) {
+  .head {
+    gap: 16px;
+  }
+  .head-actions {
+    gap: 4px;
+  }
+  nav {
+    gap: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(50px, 5.55vw, 64px);
+  }
+  .hero-art {
+    aspect-ratio: 1.04;
+  }
+  .hero .actions {
+    gap: 10px 17px;
+  }
+  .exhibit {
+    gap: 35px;
+  }
+  .demo-surface {
+    padding: 24px;
+  }
+  .button,
+  .watch {
+    font-size: 13px;
+  }
+  .hero .button {
+    padding: 12px 16px;
+  }
+  .showroom-top {
+    padding-top: 36px;
+  }
+}
+@media (max-width: 880px) {
+  .head {
+    min-height: 67px;
+  }
+  .mobile {
+    display: grid;
+  }
+  nav {
+    display: none;
+  }
+  header.open nav {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 14px var(--gutter);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .hero {
+    gap: 23px;
+  }
+  .hero h1 {
+    font-size: clamp(43px, 5.4vw, 52px);
+    margin: 19px 0;
+  }
+  .hero-art {
+    aspect-ratio: 0.88;
+  }
+  .hero-copy > p {
+    font-size: 16px;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .category-list button {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .category-list button svg {
+    width: 17px;
+  }
+  .exhibit {
+    gap: 25px;
+  }
+  .exhibit-copy h2,
+  .studio h2 {
+    font-size: 43px;
+  }
+  .exhibit-copy > p,
+  .studio p {
+    font-size: 16px;
+  }
+  .demo-surface {
+    padding: 16px;
+    min-height: 365px;
+  }
+  .segments button {
+    padding: 8px 10px;
+  }
+  .art-label {
+    top: 15px;
+    left: 15px;
+  }
+  .player {
+    bottom: 15px;
+    left: 15px;
+    width: calc(100% - 30px);
+    max-width: 278px;
+  }
+  .player-heading {
+    margin-bottom: 5px;
+  }
+  .studio {
+    padding-block: 65px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --gutter: 22px;
+  }
+  html {
+    scroll-padding-top: 70px;
+  }
+  .head {
+    min-height: 62px;
+  }
+  .wordmark {
+    font-size: 21px;
+    gap: 7px;
+  }
+  .wordmark img {
+    width: 30px;
+  }
+  .talk {
+    padding: 8px 13px;
+    min-height: 38px;
+  }
+  .head-actions {
+    gap: 3px;
+  }
+  .iconbutton {
+    width: 40px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-block: 34px 30px;
+  }
+  .hero-copy {
+    padding: 0;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 8.9vw, 63px);
+    line-height: 1.025;
+    margin: 17px 0 16px;
+  }
+  .hero-copy > p {
+    max-width: 480px;
+  }
+  .hero .actions {
+    margin-top: 19px;
+    gap: 9px 17px;
+  }
+  .hero-art {
+    aspect-ratio: 1.44;
+    width: 100%;
+    max-height: 375px;
+  }
+  .hero-photo {
+    object-position: 50% 41%;
+  }
+  .art-label {
+    padding: 6px 10px;
+    top: 12px;
+    left: 12px;
+  }
+  .player {
+    bottom: 12px;
+    left: 12px;
+    width: 220px;
+    padding: 10px 12px;
+  }
+  .player-heading .kicker {
+    font-size: 9px;
+  }
+  .player .track b {
+    font-size: 14px;
+  }
+  .player .roundplay {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+  }
+  .player .wave {
+    height: 20px;
+  }
+  .showroom-top {
+    padding-block: 29px 21px;
+  }
+  .showroom-intro {
+    display: block;
+  }
+  .showroom-intro h2 {
+    font-size: clamp(34px, 7.8vw, 46px);
+    margin-top: 10px;
+  }
+  .showroom-intro p {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 17px;
+    gap: 7px;
+  }
+  .category-list button {
+    flex: 1 1 28%;
+    min-height: 44px;
+    font-size: 13px;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  .exhibit,
+  .automations .exhibit,
+  .websites .exhibit,
+  .studio {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-block: 50px;
+  }
+  .automations .exhibit-copy,
+  .websites .exhibit-copy,
+  .automations .demo-surface,
+  .websites .demo-surface {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .exhibit-copy {
+    max-width: 520px;
+  }
+  .exhibit-copy h2,
+  .studio h2 {
+    font-size: clamp(38px, 8.5vw, 54px);
+    margin: 13px 0 15px;
+  }
+  .copy-controls {
+    margin-top: 19px;
+    gap: 12px;
+  }
+  .exhibit-copy > .textbtn {
+    margin-top: 12px;
+  }
+  .demo-surface {
+    padding: 20px;
+    min-height: 300px;
+  }
+  .segments button,
+  .mini-dark,
+  .minor,
+  .site-visual button,
+  .site-output button,
+  .roundplay,
+  .callplayer .roundplay {
+    min-height: 44px;
+  }
+  .roundplay,
+  .callplayer .roundplay,
+  .player .roundplay {
+    width: 44px;
+    flex-basis: 44px;
+    height: 44px;
+  }
+  .panel-head {
+    padding: 13px 15px;
+  }
+  .panel-head .smallcap {
+    font-size: 10px;
+  }
+  .call-center h3 {
+    font-size: 34px;
+  }
+  .closing {
+    padding-block: 57px;
+  }
+  .closing h2 {
+    font-size: 42px;
+  }
+  .closing h2 br {
+    display: none;
+  }
+  .recommend {
+    font-size: 15px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  footer .wordmark {
+    flex-basis: 100%;
+  }
+  .studio {
+    gap: 7px;
+  }
+  .talk {
+    min-height: 44px;
+  }
+  .iconbutton {
+    width: 44px;
+  }
+  .caption {
+    font-size: 10px;
+  }
+}
+@media (max-width: 390px) {
+  :root {
+    --gutter: 18px;
+  }
+  .head {
+    gap: 6px;
+  }
+  .head-actions {
+    gap: 0;
+  }
+  .head .wordmark {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .head .wordmark img {
+    width: 26px;
+  }
+  .head .wordmark span {
+    margin-left: -2px;
+  }
+  .hero h1 {
+    font-size: clamp(41px, 11.5vw, 46px);
+  }
+  .hero .actions {
+    gap: 7px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero-art {
+    aspect-ratio: 1.22;
+  }
+  .category-list button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .category-list button svg {
+    width: 15px;
+  }
+  .category-list {
+    gap: 5px;
+  }
+  .demo-surface {
+    padding: 12px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .channels {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.play-outline svg {
+  width: 13px;
+  height: 13px;
+}
+.hero-photo {
+  object-position: 50% 8%;
+}
+.mini-register {
+  margin: 0 0 15px;
+  border-block: 1px solid #ddded6;
+}
+.mini-register > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.mini-register > div + div {
+  border-top: 1px solid #e8e8e2;
+}
+.mini-register .total {
+  font-weight: 650;
+}
+.prospect-search {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.prospect-search input {
+  background: #fffefb;
+  color: #242620;
+  border: 1px solid #c7c9c0;
+  font-size: 14px;
+}
+.asset-pipeline {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.asset-pipeline span {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #eeeee7;
+  font-size: 12px;
+}
+.asset-pipeline .current {
+  color: #244c32;
+  background: #e1ecdf;
+}
+.audit-note {
+  margin: 0 0 14px;
+  border-left: 2px solid #b68825;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.tool-body h3:has(+ .mini-register) {
+  margin-bottom: 14px;
+}
+.mini-register [hidden] {
+  display: none;
+}
+.tool-state + .asset-pipeline {
+  margin-top: -5px;
+}
+@media (min-width: 701px) and (max-width: 880px) {
+  .category-list {
+    gap: 6px;
+  }
+  .category-list button {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+.prospect-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+  border-radius: 4px;
+}
+.prospect-row[aria-pressed="true"] {
+  background: #e5ebdf;
+}
+.mini-register:has(.prospect-row) > div {
+  padding: 0;
+}
+</style>
+    
+    
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="frame head">
+        <a class="wordmark" aria-label="MerQato Digital home" href="#main"
+          ><img data-media-src="mark.svg" width="39" height="35" alt="" />MerQato<span
+            >Digital</span
+          ></a
+        >
+        <nav aria-label="Main navigation" id="main-nav">
+          <a href="#showroom">Solutions</a
+          ><a href="#tools" data-show="tools">Tools &amp; Products</a
+          ><a href="#websites" data-show="websites">Our Work</a
+          ><a href="#studio">About</a>
+        </nav>
+        <div class="head-actions">
+          <button
+            id="theme"
+            class="iconbutton"
+            aria-label="Switch to dark mode"
+          ></button
+          ><button class="button dark talk" data-inquiry>Let’s Talk</button
+          ><button
+            class="iconbutton mobile"
+            id="menu"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero frame">
+        <div class="hero-copy">
+          <div class="kicker"><i></i> Digital systems studio</div>
+          <h1>
+            Digital systems<br />that move your<br />business <em>forward.</em>
+          </h1>
+          <p>
+            Websites, AI agents, automations and intelligent business tools.
+            Built to simplify operations, connect with customers and drive
+            growth.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#showroom">Explore Our Solutions</a
+            ><a class="watch" href="#demo" data-demo
+              ><span class="play-outline" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" /></svg></span
+              >See Our Tools in Action</a
+            >
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            class="hero-photo"
+            data-media-src="assets/handset.webp"
+            alt="A polished crimson telephone receiver suspended in warm studio light"
+            fetchpriority="high"
+          />
+          <div class="art-label">
+            <span class="sound-icon"></span> Voice agent
+          </div>
+          <div class="player">
+            <div class="player-heading">
+              <div class="kicker">Audio preview</div>
+              <span class="audio-duration">0:00</span>
+            </div>
+            <div class="player-main">
+              <button
+                class="roundplay"
+                data-audio
+                aria-label="Play sample front desk call"
+              ></button>
+              <div class="track">
+                <b>Front Desk Agent</b>
+                <div class="wave" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="showroom" aria-labelledby="showroom-title">
+        <div class="frame showroom-top">
+          <div class="showroom-intro">
+            <div>
+              <div class="kicker"><i></i> The showroom</div>
+              <h2 id="showroom-title">
+                Explore our solutions<span class="red">.</span>
+              </h2>
+            </div>
+            <p>Select a service to try its demo.</p>
+          </div>
+          <div
+            id="categories"
+            class="category-list"
+            aria-label="Select a service"
+          ></div>
+        </div>
+        <div id="sections"></div>
+      </section>
+      <section class="studio frame" id="studio">
+        <div>
+          <div class="kicker"><i></i> Our studio</div>
+          <h2>Built in Palawan.<br /><em>Working worldwide.</em></h2>
+        </div>
+        <div>
+          <p>
+            We’re an independent digital studio in San Vicente, Philippines.
+            Running a small business here shaped how we build for others.
+          </p>
+          <p>
+            Bring us the inquiry that keeps getting missed, the invoice you
+            retype, or the product you need to launch. We’ll work with you on
+            the system behind it.
+          </p>
+          <button class="textbtn" data-inquiry>Talk to the studio</button>
+        </div>
+      </section>
+      <section class="closing">
+        <div class="frame">
+          <div class="kicker"><i></i> Start a project</div>
+          <h2>What would you like your<br />business to do <em>better?</em></h2>
+          <div id="goals" aria-label="Choose a business goal"></div>
+          <div class="recommend" aria-live="polite" id="recommend"></div>
+          <button class="button primary" id="goal-inquiry">
+            Let’s Build Your Solution
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <a class="wordmark" href="#main"
+        ><img data-media-src="mark.svg" alt="" width="30" height="27" />MerQato<span
+          >Digital</span
+        ></a
+      ><a href="mailto:agent@merqato.digital">agent@merqato.digital</a
+      ><span>San Vicente, Palawan</span>
+    </footer>
+    <dialog id="inquiry">
+      <form id="brief">
+        <button
+          class="dialog-close iconbutton"
+          type="button"
+          aria-label="Close inquiry"
+        >
+          ×
+        </button>
+        <div class="kicker"><i></i> Project inquiry</div>
+        <h2>Let’s talk.</h2>
+        <p>Tell us what you’d like to build.</p>
+        <div class="form-grid">
+          <label
+            >Your name<input required name="name" autocomplete="name" /></label
+          ><label
+            >Business name<input
+              required
+              name="business"
+              autocomplete="organization"
+          /></label>
+        </div>
+        <label
+          >Email<input
+            required
+            type="email"
+            name="email"
+            autocomplete="email" /></label
+        ><label>Business goal<select name="goal"></select></label
+        ><label
+          >Message <small>(optional)</small
+          ><textarea name="message" rows="3"></textarea></label
+        ><button class="button primary" type="submit">
+          Prepare inquiry email
+        </button>
+        <div id="draft-result" aria-live="polite"></div>
+      </form>
+    </dialog>
+    <audio
+      preload="metadata"
+      id="sample-audio"
+      data-media-src="assets/front-desk.mp3"
+    ></audio>
+  <script>const mediaFiles=Object.fromEntries(["mark.svg","assets/table.webp","assets/front-desk.mp3","assets/coffee.mp4","assets/coast.webp","assets/coast.mp4","assets/table.mp4","assets/coffee.webp","assets/handset.webp"].map(name=>[name,name]));
+document.querySelectorAll('[data-media-src]').forEach(e=>e.src=mediaFiles[e.dataset.mediaSrc]);
+document.querySelectorAll('[data-media-href]').forEach(e=>e.href=mediaFiles[e.dataset.mediaHref]);
+const embedMedia=markup=>markup.replace(/assets\/[a-z-]+\.(?:webp|mp4|mp3)/g,url=>mediaFiles[url]||url);
+
+const SERVICES = [
+  {
+    id: "agents",
+    name: "AI Agents",
+    icon: "wave",
+    over: "AI agents",
+    title: "A front desk that picks up.",
+    body: "Help customers get an answer while your team takes care of the people in front of them. Try a reservation request across five channels.",
+    cta: "Discuss an AI agent",
+    goal: 2,
+  },
+  {
+    id: "automations",
+    name: "Automations",
+    icon: "flow",
+    over: "Automations & workflows",
+    title: "From inquiry to follow-up.",
+    body: "Give the next step an owner. Follow a sample request from the first message to a record your team can act on.",
+    cta: "Automate my business",
+    goal: 1,
+  },
+  {
+    id: "tools",
+    name: "Business Tools",
+    icon: "grid",
+    over: "Business tools",
+    title: "A toolkit for the workday.",
+    body: "Approve a campaign, prepare an invoice or research a prospect. Explore the software behind each job.",
+    cta: "Ask about this tool",
+    goal: 4,
+  },
+  {
+    id: "websites",
+    name: "Websites",
+    icon: "window",
+    over: "Websites & digital experiences",
+    title: "Give visitors a reason to act.",
+    body: "A menu that leads to a reservation. An island guide that leads to a local business. Explore our interactive site concepts.",
+    cta: "Build my website",
+    goal: 3,
+  },
+  {
+    id: "creative",
+    name: "Creative",
+    icon: "aperture",
+    over: "Creative & marketing",
+    title: "One shoot. A whole campaign.",
+    body: "See how a single idea becomes a campaign, from an art-directed product image to a mobile story and a short promotional cut.",
+    cta: "Plan a campaign",
+    goal: 5,
+  },
+];
+const CHANNELS = ["Voice", "Chat", "Email", "WhatsApp", "SMS"];
+const AGENTS = [
+  [
+    "Front Desk",
+    "Restaurant reservations",
+    "Can I book a courtyard table for four on Friday?",
+    "We have a courtyard table at 7 pm. Shall I pass your request to the host?",
+    "Yes, under Maya, please.",
+    "Thanks, Maya. Your request is ready for the host to confirm.",
+  ],
+  [
+    "Sales",
+    "Professional services",
+    "We need a new site for our accounting firm. Where do we start?",
+    "What would you like prospective clients to do on the site?",
+    "Book a discovery call.",
+    "I’ve added call booking to the brief for our design team.",
+  ],
+  [
+    "Customer Support",
+    "Online retail",
+    "Does the linen tote have an inside pocket?",
+    "Yes. There’s a zipped pocket inside for your keys or phone.",
+    "Is it available in olive?",
+    "Olive is listed in the sample catalog. I can prepare the product details for you.",
+  ],
+  [
+    "Personal Assistant",
+    "Business planning",
+    "What needs my attention before tomorrow’s meeting?",
+    "The supplier quote is ready. Would you like a short agenda?",
+    "Yes, include delivery dates.",
+    "Your draft agenda covers quantities, lead times and delivery dates.",
+  ],
+  [
+    "Voice Agent",
+    "Dental reception",
+    "Do you have an appointment after work?",
+    "I can check the front desk schedule. Which day suits you?",
+    "Thursday after five.",
+    "I’ll ask reception to confirm the Thursday 5:30 slot.",
+  ],
+  [
+    "Concierge",
+    "Island tours",
+    "Is there a morning tour suitable for a family?",
+    "The sheltered bay trip starts at nine. How many guests are coming?",
+    "Two adults and a child.",
+    "I’ve prepared a family inquiry for the guide to review.",
+  ],
+];
+const FLOWS = [
+  [
+    "Lead follow-up",
+    "“We need catering for 24 people on Friday.”",
+    [
+      "Capture inquiry",
+      "Identify event details",
+      "Create lead record",
+      "Prepare follow-up",
+    ],
+    "Catering inquiry · 24 guests · Friday. Draft a menu and availability reply.",
+  ],
+  [
+    "Invoice processing",
+    "Supplier invoice · Fresh produce · ₱4,800",
+    ["Read invoice", "Extract line items", "Review total", "Save expense"],
+    "Expense draft · Fresh produce · ₱4,800. Ready for bookkeeping review.",
+  ],
+  [
+    "Social publishing",
+    "A café has approved the Friday cold brew photograph.",
+    [
+      "Prepare post",
+      "Request approval",
+      "Set publication time",
+      "Queue campaign",
+    ],
+    "Cold brew launch · Friday at 9 am. Scheduled in this sample calendar.",
+  ],
+  [
+    "Appointments",
+    "“Could I visit the clinic on Thursday after five?”",
+    [
+      "Capture request",
+      "Check sample calendar",
+      "Reserve a slot",
+      "Prepare reminder",
+    ],
+    "Appointment request · Thursday 5:30 pm. Reminder prepared for review.",
+  ],
+];
+const PRODUCTS = [
+  [
+    "Social Studio",
+    "Marketing",
+    "Plan social content and collect approvals in one place.",
+    "A shared publishing calendar and a review queue for your team.",
+    "Approve post",
+  ],
+  [
+    "MerQato Prospector",
+    "Marketing",
+    "Find local businesses and organize prospect research.",
+    "A shortlist with business details and follow-up notes.",
+    "Save prospect",
+  ],
+  [
+    "TourForge Lite",
+    "Marketing",
+    "Find the website issues preventing a visitor from taking action.",
+    "A prioritized audit and a presentation your team can use.",
+    "Review finding",
+  ],
+  [
+    "SUSIbooks",
+    "Operations",
+    "Organize income and expenses for a Philippine business.",
+    "A reviewed transaction register for your bookkeeper.",
+    "Categorize expense",
+  ],
+  [
+    "Billing Studio",
+    "Operations",
+    "Prepare itemized invoices for customer orders.",
+    "An invoice draft with quantities, line items and a total.",
+    "Add service",
+  ],
+  [
+    "Bangka Studio",
+    "Creative",
+    "Prepare photo, vector and PDF assets for creative delivery.",
+    "Web-ready images and artwork for a campaign.",
+    "Change crop",
+  ],
+  [
+    "Agent Desk",
+    "Operations",
+    "Give a front-desk assistant a business knowledge base.",
+    "A branded desk for handling repeat inquiries.",
+    "Test a question",
+  ],
+];
+const SITES = [
+  [
+    "Restaurant",
+    "Alma Table",
+    "A courtyard kitchen",
+    "Seasonal cooking on the coast.",
+    "View the menu",
+    "table",
+    "Grilled reef fish · ₱620",
+    "Citrus salad · ₱280",
+  ],
+  [
+    "Island guide",
+    "Field Guide",
+    "The sheltered coast",
+    "Find a quiet place along the bay.",
+    "Explore the guide",
+    "coast",
+    "Morning paddle · sheltered bay",
+    "Coastal walk · village trail",
+  ],
+  [
+    "Retail",
+    "Daybreak Coffee",
+    "Coffee for slow mornings",
+    "Small-batch cold brew, made fresh.",
+    "View collection",
+    "coffee",
+    "Classic cold brew · ₱180",
+    "Coconut latte · ₱210",
+  ],
+  [
+    "Professional services",
+    "Alder Studio",
+    "Make space for a new idea",
+    "A small design practice for independent businesses.",
+    "View services",
+    "",
+    "Brand consultation · 45 minutes",
+    "Website discovery · 30 minutes",
+  ],
+  [
+    "Clinic",
+    "Harbor Dental",
+    "Find a time that fits",
+    "Browse sample reception hours.",
+    "Check appointment times",
+    "",
+    "Thursday · 5:30 pm",
+    "Friday · 10:00 am",
+  ],
+  [
+    "NFC & QR",
+    "Alma Guest Card",
+    "At your table",
+    "A branded page for guests who tap or scan.",
+    "Open guest actions",
+    "table",
+    "Browse the seasonal menu",
+    "Ask the host about a reservation",
+  ],
+];
+const CAMPAIGNS = [
+  [
+    "Daybreak Coffee",
+    "Cold brew.\nSlow mornings.",
+    "coffee",
+    "Beverage campaign",
+  ],
+  ["Alma Table", "From sea\nto table.", "table", "Restaurant campaign"],
+  ["Field Guide", "Take the\nscenic route.", "coast", "Travel campaign"],
+];
+const GOALS = [
+  "Get more customers",
+  "Automate repetitive work",
+  "Improve customer support",
+  "Build a better website",
+  "Manage business operations",
+  "Create better marketing content",
+];
+const RECS = [
+  "Start with MerQato Prospector to build a focused list of businesses to approach.",
+  "Start with a workflow for the task your team repeats most.",
+  "Start with a Front Desk Agent trained on your business information.",
+  "Start with a website built around your most important customer action.",
+  "Start with Billing Studio or SUSIbooks to organize invoices and expenses.",
+  "Start with a campaign designed for the channels your customers use.",
+];
+const CONTACT = "agent@merqato.digital";
+
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const iconPaths = {
+  wave: '<path d="M2 10v4m4-8v12m4-15v18m4-15v12m4-10v8m4-6v4"/>',
+  flow: '<rect x="2" y="3" width="6" height="6" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M5 9v7a2 2 0 002 2h9M8 6h7a3 3 0 013 3v3"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  window:
+    '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 9h18M6 6.5h.2m3 0h.2"/>',
+  aperture:
+    '<circle cx="12" cy="12" r="9"/><path d="m12 3 5 9m3.4-5-5.3 9m5 2H9m3 3-5-9m-3.5 5L9 8m-5-2h10"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  moon: '<path d="M21 14A9.2 9.2 0 0110 3a9.3 9.3 0 1011 11z"/>',
+  menu: '<path d="M3 7h18M3 12h18M3 17h18"/>',
+  close: '<path d="m5 5 14 14m0-14L5 19"/>',
+  play: '<path fill="currentColor" stroke="none" d="M7 4.5v15l12-7.5z"/>',
+  pause: '<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+  check: '<path d="m4 12 5 5 11-11"/>',
+  phone:
+    '<path d="M4 3h4l2 5-3 2c1.5 3.5 3.4 5.5 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2.5 5c0-1 0.5-2 1.5-2z"/>',
+};
+const icon = (name) =>
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+  iconPaths[name] +
+  "</svg>";
+const makeOptions = (arr) =>
+  arr
+    .map((item, i) => '<option value="' + i + '">' + item + "</option>")
+    .join("");
+function toggles(values, current, attr) {
+  return values
+    .map(
+      (v, i) =>
+        "<button data-" +
+        attr +
+        '="' +
+        i +
+        '" aria-pressed="' +
+        (i === current) +
+        '">' +
+        v +
+        "</button>",
+    )
+    .join("");
+}
+function select(label, id, values) {
+  return (
+    '<label class="select-label">' +
+    label +
+    '<select id="' +
+    id +
+    '">' +
+    makeOptions(values) +
+    "</select></label>"
+  );
+}
+function wave() {
+  return Array.from({ length: 74 }, (_, i) => {
+    const h =
+      3 +
+      Math.abs(
+        Math.sin(i * 1.9) * Math.cos(i * 0.28) * Math.sin((i + 2) * 0.095),
+      ) *
+        26;
+    return '<i style="height:' + h.toFixed(1) + 'px"></i>';
+  }).join("");
+}
+const audio = $("#sample-audio");
+const dur = (n) => "0:" + String(Math.floor(n || 0)).padStart(2, "0");
+function syncAudio() {
+  const playing = !audio.paused;
+  $$("[data-audio]").forEach((b) => {
+    b.innerHTML = icon(playing ? "pause" : "play");
+    b.setAttribute(
+      "aria-label",
+      playing ? "Pause sample front desk call" : "Play sample front desk call",
+    );
+  });
+  $$(".audio-duration").forEach(
+    (e) =>
+      (e.textContent = dur(
+        playing || (audio.currentTime > 0 && !audio.ended)
+          ? audio.currentTime
+          : audio.duration || 15,
+      )),
+  );
+  $$(".wave").forEach((w) => {
+    if (!w.children.length) w.innerHTML = wave();
+    [...w.children].forEach((b, i) =>
+      b.classList.toggle("played", i / 74 < audio.currentTime / audio.duration),
+    );
+  });
+}
+for (const event of ["loadedmetadata", "play", "pause", "timeupdate", "ended"])
+  audio.addEventListener(event, syncAudio);
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("#theme").innerHTML = icon(dark ? "sun" : "moon");
+  $("#theme").setAttribute(
+    "aria-label",
+    "Switch to " + (dark ? "light" : "dark") + " mode",
+  );
+}
+let dark = false;
+try {
+  dark = localStorage.getItem("mq-theme") === "dark";
+} catch {}
+setTheme(dark);
+$("#theme").onclick = () => {
+  dark = document.documentElement.dataset.theme !== "dark";
+  setTheme(dark);
+  try {
+    localStorage.setItem("mq-theme", dark ? "dark" : "light");
+  } catch {}
+};
+const menu = $("#menu");
+menu.innerHTML = icon("menu");
+function closeMenu() {
+  menu.setAttribute("aria-expanded", "false");
+  menu.setAttribute("aria-label", "Open menu");
+  menu.innerHTML = icon("menu");
+  $("header").classList.remove("open");
+}
+menu.onclick = () => {
+  if (menu.getAttribute("aria-expanded") === "true") return closeMenu();
+  menu.setAttribute("aria-expanded", "true");
+  menu.setAttribute("aria-label", "Close menu");
+  menu.innerHTML = icon("close");
+  $("header").classList.add("open");
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+});
+let active = "agents",
+  agent = 0,
+  channel = 0,
+  turn = 0,
+  flow = 0,
+  step = 0,
+  workflowTimer,
+  product = 0,
+  filter = "All",
+  toolAction = false,
+  site = 0,
+  device = 0,
+  siteOpen = false,
+  siteChoice = "",
+  campaign = 0,
+  format = 0,
+  goal = 0;
+const cat = $("#categories");
+cat.innerHTML = SERVICES.map(
+  (s) =>
+    '<button data-category="' +
+    s.id +
+    '" aria-pressed="' +
+    (s.id === active) +
+    '">' +
+    icon(s.icon) +
+    s.name +
+    "</button>",
+).join("");
+const sections = $("#sections");
+sections.innerHTML = SERVICES.map(
+  (s) =>
+    '<article class="showcase ' +
+    s.id +
+    '" id="' +
+    s.id +
+    '" aria-labelledby="title-' +
+    s.id +
+    '"><div class="frame exhibit"><div class="exhibit-copy"><div class="kicker"><i></i>' +
+    s.over +
+    '</div><h2 id="title-' +
+    s.id +
+    '">' +
+    s.title +
+    "</h2><p>" +
+    s.body +
+    '</p><div class="copy-controls"></div><button class="textbtn" data-inquiry="' +
+    s.goal +
+    '">' +
+    s.cta +
+    '</button></div><div class="demo-surface" aria-label="' +
+    s.name +
+    ' demonstration"></div></div></article>',
+).join("");
+function setCategory(id, scroll = false) {
+  const idx = SERVICES.findIndex((s) => s.id === id);
+  if (idx < 0) return;
+  active = id;
+  for (let i = 0; i < SERVICES.length; i++)
+    sections.append(
+      document.getElementById(SERVICES[(idx + i) % SERVICES.length].id),
+    );
+  $$("[data-category]").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.category === id),
+  );
+  if (scroll) $("#showroom").scrollIntoView();
+}
+const surface = (id) => $("#" + id + " .demo-surface");
+const controls = (id) => $("#" + id + " .copy-controls");
+function drawAgent() {
+  const a = AGENTS[agent],
+    voice = channel === 0,
+    recorded = voice && agent === 0;
+  controls("agents").innerHTML =
+    select(
+      "Agent role",
+      "agent-role",
+      AGENTS.map((a) => a[0]),
+    ) +
+    '<div class="segments channels" aria-label="Sample communication channel">' +
+    toggles(CHANNELS, channel, "channel") +
+    "</div>";
+  $("#agent-role").value = agent;
+  let content = "";
+  if (recorded)
+    content =
+      '<div class="call-art">' +
+      icon("wave") +
+      '</div><div class="call-center"><div class="smallcap">Incoming reservation inquiry</div><h3>Table for four?</h3><div class="callplayer"><button class="roundplay" data-audio></button><div class="wave"></div><span class="audio-duration"></span></div></div><details class="transcript"><summary>Read the transcript</summary><p><b>Guest</b> Hi, do you have a table for four this Friday evening?</p><p><b>Front desk</b> We have a courtyard table at seven. Would you like me to hold it for you?</p><p><b>Guest</b> Yes, please. The name is Maya.</p><p><b>Front desk</b> Thanks, Maya. I’ll pass your request to the front desk for confirmation.</p></details>';
+  else {
+    let first = a[2],
+      reply = a[3],
+      next = a[4],
+      last = a[5];
+    if (channel === 2) {
+      first = "Hello team, " + first[0].toLowerCase() + first.slice(1);
+      reply = "Hi Maya, " + reply[0].toLowerCase() + reply.slice(1);
+    }
+    content =
+      '<div class="conversation ' +
+      (channel === 2 ? "email-view" : "") +
+      '">' +
+      (channel === 2
+        ? '<div class="mail-to">To: Front desk<br>Subject: ' + a[1] + "</div>"
+        : "") +
+      '<div class="bubble guest"><small>Maya</small>' +
+      first +
+      '</div><div class="bubble"><small>' +
+      a[0] +
+      "</small>" +
+      reply +
+      "</div>" +
+      (turn
+        ? '<div class="bubble guest"><small>Maya</small>' +
+          next +
+          '</div><div class="bubble"><small>' +
+          a[0] +
+          "</small>" +
+          last +
+          "</div>"
+        : "") +
+      '</div><button class="demo-action" data-turn>' +
+      (turn
+        ? "Restart conversation"
+        : voice
+          ? "Continue call transcript"
+          : "Send sample reply") +
+      "</button>";
+  }
+  surface("agents").innerHTML=embedMedia('<div class="panel agent-panel"><div class="panel-head"><b>' +
+    icon(voice ? "phone" : "wave") +
+    ' Agent Desk</b><span class="smallcap">Illustrative demo</span></div><div class="channel-meta"><span>' +
+    a[1] +
+    "</span><b>" +
+    CHANNELS[channel] +
+    (voice && !recorded ? " transcript" : "") +
+    "</b></div>" +
+    content +
+    "</div>");
+  syncAudio();
+}
+function drawFlow() {
+  const f = FLOWS[flow];
+  controls("automations").innerHTML = select(
+    "Sample workflow",
+    "flow-scenario",
+    FLOWS.map((x) => x[0]),
+  );
+  $("#flow-scenario").value = flow;
+  surface("automations").innerHTML=embedMedia('<div class="panel flow-panel"><div class="panel-head"><b>' +
+    icon("flow") +
+    ' Workflow preview</b><span class="smallcap">Sample data</span></div><div class="flow-body"><div class="smallcap">Incoming request</div><p>' +
+    f[1] +
+    "</p><ol>" +
+    f[2]
+      .map(
+        (s, i) =>
+          '<li class="' +
+          (i < step ? "done" : "") +
+          '"><span>' +
+          (i < step ? icon("check") : i + 1) +
+          "</span>" +
+          s +
+          "</li>",
+      )
+      .join("") +
+    '</ol><div class="flow-output" aria-live="polite">' +
+    (step === 4
+      ? f[3]
+      : step
+        ? "Working on " + f[2][step].toLowerCase() + "…"
+        : "Ready to run") +
+    '</div><div class="inline-actions"><button class="mini-dark" data-run>' +
+    (step ? "Restart workflow" : "Run workflow") +
+    '</button><button class="minor" data-step ' +
+    (step === 4 ? "disabled" : "") +
+    ">Next step</button></div></div></div>");
+}
+const TOOLRESULT = [
+  [
+    "Friday release",
+    "Coconut cold brew",
+    "Ready for review",
+    "Approved for scheduling",
+  ],
+  [
+    "Prospect shortlist",
+    "Courtyard Kitchen",
+    "Restaurant · San Vicente",
+    "Saved to follow-up list",
+  ],
+  [
+    "Website audit",
+    "Reservation link",
+    "Menu page needs a clear booking action.",
+    "Finding added to the proposal",
+  ],
+  [
+    "Expense review",
+    "Local produce",
+    "₱4,800 · Uncategorized",
+    "₱4,800 · Ingredients",
+  ],
+  [
+    "Invoice draft",
+    "Creative services",
+    "Product shoot × 1 · ₱6,000",
+    "Product shoot + editing · ₱8,000",
+  ],
+  ["PhotoCraft", "Campaign crop", "Landscape · 3:2", "Square · 1:1"],
+  [
+    "Business knowledge",
+    "Opening hours",
+    "What time is the kitchen open?",
+    "The kitchen serves dinner from 5 to 9 pm.",
+  ],
+];
+const prospects = [
+  ["Courtyard Kitchen", "Restaurant", "San Vicente"],
+  ["Daybreak Coffee", "Café", "Port Barton"],
+  ["Island Outfitters", "Retail", "El Nido"],
+];
+const savedProspects = new Set();
+let selectedProspect = 0;
+function drawTools() {
+  const p = PRODUCTS[product],
+    r = TOOLRESULT[product];
+  const available = PRODUCTS.map((p, i) => ({ p, i })).filter(
+    ({ p }) => filter === "All" || p[1] === filter,
+  );
+  controls("tools").innerHTML =
+    '<div class="segments" aria-label="Filter tools">' +
+    ["All", "Marketing", "Operations", "Creative"]
+      .map(
+        (v) =>
+          '<button data-filter="' +
+          v +
+          '" aria-pressed="' +
+          (filter === v) +
+          '">' +
+          v +
+          "</button>",
+      )
+      .join("") +
+    '</div><label class="select-label">Product<select id="tool-product">' +
+    available
+      .map(({ p, i }) => '<option value="' + i + '">' + p[0] + "</option>")
+      .join("") +
+    "</select></label>";
+  $("#tool-product").value = product;
+  let detail = "";
+  if (product === 0)
+    detail =
+      '<div class="asset-pipeline"><span>Draft</span><span class="' +
+      (!toolAction ? "current" : "") +
+      '">Team review</span><span class="' +
+      (toolAction ? "current" : "") +
+      '">Approved</span></div>';
+  if (product === 1)
+    detail =
+      '<label class="prospect-search">Filter sample prospects<input type="search" id="prospect-search" placeholder="Search name or location"></label><div class="mini-register" id="prospect-list">' +
+      prospects
+        .map(
+          ([name, industry, city], i) =>
+            '<div><button class="prospect-row" data-prospect="' +
+            i +
+            '" aria-pressed="' +
+            (selectedProspect === i) +
+            '"><b>' +
+            name +
+            "</b><span>" +
+            city +
+            "</span></button></div>",
+        )
+        .join("") +
+      "</div>";
+  if (product === 2)
+    detail =
+      '<div class="audit-note"><b>Suggested fix</b><br>Add a reservation link below the dinner menu so guests can ask for a table.</div>';
+  if (product === 3)
+    detail =
+      '<div class="mini-register"><div><span>Supplier</span><b>Market produce</b></div><div><span>Receipt total</span><b>₱4,800</b></div><div><span>Category</span><b>' +
+      (toolAction ? "Ingredients" : "Unassigned") +
+      "</b></div></div>";
+  if (product === 4)
+    detail =
+      '<div class="mini-register"><div><span>Product photography</span><b>₱6,000</b></div>' +
+      (toolAction ? "<div><span>Photo editing</span><b>₱2,000</b></div>" : "") +
+      '<div class="total"><span>Invoice total</span><b>' +
+      (toolAction ? "₱8,000" : "₱6,000") +
+      "</b></div></div>";
+  if (product === 6)
+    detail =
+      '<div class="audit-note"><b>Knowledge source</b><br>Guest handbook · Kitchen hours · Dinner served daily, 5–9 pm.</div>';
+  const currentTitle = product === 1 ? prospects[selectedProspect][0] : r[1];
+  const currentStatus =
+    product === 1
+      ? savedProspects.has(selectedProspect)
+        ? "Saved to follow-up list"
+        : prospects[selectedProspect].slice(1).join(" · ")
+      : r[toolAction ? 3 : 2];
+  const actionLabel =
+    product === 1
+      ? savedProspects.has(selectedProspect)
+        ? "Remove from shortlist"
+        : "Save prospect"
+      : toolAction
+        ? "Reset sample"
+        : p[4];
+  const visual =
+    product === 0 || product === 5
+      ? '<img class="tool-photo ' +
+        (product === 5 && toolAction ? "square" : "") +
+        '" src="assets/coffee.webp" alt="Iced coffee with coconut and palm shadows" loading="lazy">'
+      : '<div class="document-tag">' +
+        icon(product === 4 ? "window" : product === 6 ? "wave" : "grid") +
+        p[0] +
+        "</div>";
+  surface("tools").innerHTML=embedMedia('<div class="panel tool-panel"><div class="panel-head"><b>' +
+    p[0] +
+    '</b><span class="smallcap">Product demo</span></div>' +
+    visual +
+    '<div class="tool-body"><div class="smallcap">' +
+    r[0] +
+    "</div><h3>" +
+    currentTitle +
+    '</h3><p class="tool-state" aria-live="polite">' +
+    currentStatus +
+    "</p>" +
+    detail +
+    '<button class="mini-dark" data-tool-action>' +
+    actionLabel +
+    "</button><details><summary>Product details</summary><p>" +
+    p[2] +
+    " " +
+    p[3] +
+    " Contact the studio for availability.</p></details></div></div>");
+}
+function drawSite() {
+  const s = SITES[site];
+  controls("websites").innerHTML =
+    select(
+      "Concept project",
+      "site-project",
+      SITES.map((x) => x[0]),
+    ) +
+    '<div class="segments" aria-label="Preview device">' +
+    toggles(["Desktop", "Tablet", "Phone"], device, "device") +
+    "</div>";
+  $("#site-project").value = site;
+  surface("websites").innerHTML=embedMedia('<div class="device-frame size-' +
+    device +
+    '"><div class="browserbar"><span>● ● ●</span> Concept preview</div><div class="concept-nav">' +
+    s[1] +
+    '</div><div class="site-visual ' +
+    (!s[5] ? "typographic" : "") +
+    '">' +
+    (s[5] ? '<img src="assets/' + s[5] + '.webp" alt="" loading="lazy">' : "") +
+    "<div><h3>" +
+    s[2] +
+    "</h3><p>" +
+    s[3] +
+    "</p><button data-site-open>" +
+    (siteOpen ? "Close preview" : s[4]) +
+    "</button></div></div>" +
+    (siteOpen
+      ? '<div class="site-output">' +
+        s
+          .slice(6)
+          .map((x, i) => '<button data-choice="' + i + '">' + x + "</button>")
+          .join("") +
+        '<p aria-live="polite">' +
+        (siteChoice || "Select an item for details.") +
+        "</p></div>"
+      : "") +
+    "</div>");
+}
+function drawCreative() {
+  const c = CAMPAIGNS[campaign];
+  controls("creative").innerHTML =
+    select(
+      "Campaign concept",
+      "campaign",
+      CAMPAIGNS.map((x) => x[0]),
+    ) +
+    '<div class="segments" aria-label="Campaign format">' +
+    toggles(["Poster", "Story", "Motion"], format, "format") +
+    "</div>";
+  $("#campaign").value = campaign;
+  surface("creative").innerHTML=embedMedia('<div class="campaign-art format-' +
+    format +
+    '">' +
+    (format === 2
+      ? '<video controls playsinline preload="none" poster="assets/' +
+        c[2] +
+        '.webp" aria-label="' +
+        c[0] +
+        ' promotional cut"><source src="assets/' +
+        c[2] +
+        '.mp4" type="video/mp4"></video>'
+      : '<img src="assets/' +
+        c[2] +
+        '.webp" alt="' +
+        c[3] +
+        ' concept" loading="lazy"><div class="campaign-type"><b>' +
+        c[0] +
+        "</b><h3>" +
+        c[1].replace("\n", "<br>") +
+        "</h3></div>") +
+    '</div><div class="caption"><span>' +
+    c[3] +
+    "</span><span>Studio concept</span></div>");
+}
+const renderers = [drawAgent, drawFlow, drawTools, drawSite, drawCreative];
+renderers.forEach((f) => f());
+$(".sound-icon").innerHTML = icon("wave");
+syncAudio();
+function drawGoals() {
+  $("#goals").innerHTML = toggles(GOALS, goal, "goal");
+  $("#recommend").textContent = RECS[goal];
+}
+drawGoals();
+const dlg = $("#inquiry"),
+  form = $("#brief");
+form.elements.goal.innerHTML = makeOptions(GOALS);
+let inquiryContext = "";
+function inquiry(id, context = "") {
+  inquiryContext = context;
+  closeMenu();
+  $("#draft-result").replaceChildren();
+  form.elements.goal.value = id;
+  dlg.showModal();
+  document.body.classList.add("modal-open");
+}
+dlg.addEventListener("close", () =>
+  document.body.classList.remove("modal-open"),
+);
+$(".dialog-close").onclick = () => dlg.close();
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) dlg.close();
+});
+function draftInquiry(e) {
+  e.preventDefault();
+  const f = new FormData(form),
+    subject = "Project inquiry — " + GOALS[Number(f.get("goal"))],
+    body =
+      "Hello MerQato Digital,\n\n" +
+      f.get("name") +
+      " from " +
+      f.get("business") +
+      " here.\nGoal: " +
+      GOALS[Number(f.get("goal"))] +
+      (inquiryContext ? "\nInterested in: " + inquiryContext : "") +
+      "\nReply email: " +
+      f.get("email") +
+      "\n\n" +
+      f.get("message");
+  const box = $("#draft-result");
+  box.replaceChildren();
+  const a = document.createElement("a");
+  a.href =
+    "mailto:" +
+    CONTACT +
+    "?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body);
+  a.className = "textbtn";
+  a.textContent = "Open draft in my email app";
+  box.append(a);
+  const p = document.createElement("p");
+  p.textContent = "Review and send your draft to " + CONTACT + ".";
+  box.append(p);
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "minor";
+  b.textContent = "Copy inquiry";
+  b.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(subject + "\n\n" + body);
+      b.textContent = "Copied";
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = subject + "\n\n" + body;
+      box.append(t);
+      t.select();
+    }
+  };
+  box.append(b);
+  a.focus();
+}
+form.addEventListener("submit", draftInquiry);
+form.addEventListener("input", () => $("#draft-result").replaceChildren());
+$("#goal-inquiry").onclick = () => inquiry(goal);
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button,a");
+  if (!btn) return;
+  const d = btn.dataset;
+  if (btn.closest("nav")) closeMenu();
+  if ("category" in d) {
+    setCategory(d.category);
+    return;
+  }
+  if ("show" in d) {
+    e.preventDefault();
+    setCategory(d.show, true);
+    return;
+  }
+  if ("demo" in d) {
+    e.preventDefault();
+    setCategory("agents");
+    $("#agents").scrollIntoView();
+    return;
+  }
+  if ("inquiry" in d) {
+    const section = btn.closest(".showcase")?.id;
+    const ctx = {
+      agents: AGENTS[agent][0] + " · " + CHANNELS[channel],
+      automations: FLOWS[flow][0],
+      tools: PRODUCTS[product][0],
+      websites: SITES[site][0] + " website",
+      creative: CAMPAIGNS[campaign][3],
+    };
+    inquiry(d.inquiry === "" ? goal : Number(d.inquiry), ctx[section]);
+    return;
+  }
+  if ("audio" in d) {
+    if (!audio.paused) audio.pause();
+    else
+      audio.play().catch(() => {
+        setCategory("agents");
+        $("#agents").scrollIntoView();
+        agent = 0;
+        channel = 0;
+        drawAgent();
+        $(".transcript").open = true;
+      });
+    return;
+  }
+  if ("channel" in d) {
+    audio.pause();
+    channel = Number(d.channel);
+    turn = 0;
+    drawAgent();
+    focusPressed("channel");
+    return;
+  }
+  if ("turn" in d) {
+    turn = 1 - turn;
+    drawAgent();
+    $("[data-turn]").focus({ preventScroll: true });
+    return;
+  }
+  if ("run" in d) {
+    clearInterval(workflowTimer);
+    step = 1;
+    drawFlow();
+    workflowTimer = setInterval(() => {
+      step++;
+      if (step >= 4) clearInterval(workflowTimer);
+      drawFlow();
+    }, 650);
+    return;
+  }
+  if ("step" in d) {
+    clearInterval(workflowTimer);
+    step = Math.min(4, step + 1);
+    drawFlow();
+    return;
+  }
+  if ("filter" in d) {
+    filter = d.filter;
+    product = Math.max(
+      0,
+      PRODUCTS.findIndex((p) => p[1] === filter),
+    );
+    toolAction = false;
+    drawTools();
+    focusPressed("filter");
+    return;
+  }
+  if ("prospect" in d) {
+    selectedProspect = Number(d.prospect);
+    drawTools();
+    return;
+  }
+  if ("toolAction" in d) {
+    if (product === 1) {
+      if (savedProspects.has(selectedProspect))
+        savedProspects.delete(selectedProspect);
+      else savedProspects.add(selectedProspect);
+    } else toolAction = !toolAction;
+    drawTools();
+    return;
+  }
+  if ("device" in d) {
+    device = Number(d.device);
+    drawSite();
+    focusPressed("device");
+    return;
+  }
+  if ("siteOpen" in d) {
+    siteOpen = !siteOpen;
+    siteChoice = "";
+    drawSite();
+    return;
+  }
+  if ("choice" in d) {
+    const extra = [
+      [
+        "Grilled whole fish with herbs and calamansi.",
+        "Local greens, citrus and toasted seeds.",
+      ],
+      [
+        "A morning trip for families. Ask the guide for the day’s conditions.",
+        "A self-guided route from the village square.",
+      ],
+      [
+        "Black coffee brewed overnight. Served over ice.",
+        "Cold brew with coconut milk and a splash of cream.",
+      ],
+      [
+        "Prepare a brief covering your audience, offer and launch date.",
+        "Discuss the main customer action and required pages.",
+      ],
+      [
+        "Thursday 5:30 pm selected in this concept.",
+        "Friday 10:00 am selected in this concept.",
+      ],
+      [
+        "Today’s menu includes grilled fish and citrus salad.",
+        "Reservation inquiry selected. A host would review the request.",
+      ],
+    ];
+    siteChoice = extra[site][Number(d.choice)];
+    drawSite();
+    return;
+  }
+  if ("format" in d) {
+    format = Number(d.format);
+    drawCreative();
+    focusPressed("format");
+    return;
+  }
+  if ("goal" in d) {
+    goal = Number(d.goal);
+    drawGoals();
+    focusPressed("goal");
+  }
+});
+function focusPressed(key) {
+  $("[data-" + key + '][aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+document.addEventListener("change", (e) => {
+  const v = Number(e.target.value),
+    id = e.target.id;
+  if (id === "agent-role") {
+    audio.pause();
+    agent = v;
+    turn = 0;
+    drawAgent();
+  }
+  if (id === "flow-scenario") {
+    clearInterval(workflowTimer);
+    flow = v;
+    step = 0;
+    drawFlow();
+  }
+  if (id === "tool-product") {
+    product = v;
+    toolAction = false;
+    drawTools();
+  }
+  if (id === "site-project") {
+    site = v;
+    siteOpen = false;
+    siteChoice = "";
+    drawSite();
+  }
+  if (id === "campaign") {
+    campaign = v;
+    drawCreative();
+  }
+  if (
+    [
+      "agent-role",
+      "flow-scenario",
+      "tool-product",
+      "site-project",
+      "campaign",
+    ].includes(id)
+  )
+    document.getElementById(id).focus({ preventScroll: true });
+});
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("entered");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.07 },
+);
+$$(".exhibit,.studio").forEach((x) => observer.observe(x));
+
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "prospect-search") return;
+  const query = e.target.value.toLowerCase().trim();
+  const rows = $$("#prospect-list>div");
+  rows.forEach(
+    (row) => (row.hidden = !row.textContent.toLowerCase().includes(query)),
+  );
+  let empty = $("#prospect-empty");
+  if (!empty) {
+    empty = document.createElement("p");
+    empty.id = "prospect-empty";
+    empty.textContent = "No matching businesses.";
+    $("#prospect-list").append(empty);
+  }
+  empty.hidden = rows.some((row) => !row.hidden);
+});
+</script></body>
+</html>
